@@ -45,9 +45,8 @@ export const handleApiError = (error: unknown): ApiError => {
  * Logs errors to console in development mode
  */
 export const logError = (context: string, error: unknown): void => {
-  if (process.env.NODE_ENV === 'development') {
-    console.error(`[${context}]`, error);
-  }
+  // Always log errors in development - can be configured as needed
+  console.error(`[${context}]`, error);
 };
 
 /**

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useTaskContext } from '../../context/TaskContext';
-import { TaskStatus, TaskPriority } from '../../types';
+import { useTaskContext } from '../context/TaskContext';
+import { TaskStatus, TaskPriority, Task } from '../types';
 import './TaskDashboard.css';
 
 interface TaskFiltersUI {
@@ -112,7 +112,7 @@ export const TaskDashboard: React.FC = () => {
         )}
 
         <div className="tasks-grid">
-          {filteredTasks.map(task => (
+          {filteredTasks.map((task: Task) => (
             <div key={task.id} className={`task-card ${task.priority}`}>
               <div className="task-header">
                 <h3>{task.title}</h3>
@@ -132,7 +132,7 @@ export const TaskDashboard: React.FC = () => {
 
               {task.tags && task.tags.length > 0 && (
                 <div className="task-tags">
-                  {task.tags.map(tag => (
+                  {task.tags.map((tag: string) => (
                     <span key={tag} className="tag">
                       {tag}
                     </span>

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { useTaskContext } from '../../context/TaskContext';
-import { Task, CreateTaskInput, UpdateTaskInput, ValidationError } from '../../types';
+import React, { useState } from 'react';
+import { useTaskContext } from '../context/TaskContext';
+import { CreateTaskInput, ValidationError } from '../types';
 import './TaskForm.css';
 
 interface TaskFormProps {
@@ -78,8 +78,8 @@ export const TaskForm: React.FC<TaskFormProps> = ({ taskId, onSubmit, onCancel }
     try {
       const tagsArray = formData.tags
         .split(',')
-        .map(tag => tag.trim())
-        .filter(tag => tag.length > 0);
+        .map((tag: string) => tag.trim())
+        .filter((tag: string) => tag.length > 0);
 
       const input: CreateTaskInput = {
         title: formData.title,

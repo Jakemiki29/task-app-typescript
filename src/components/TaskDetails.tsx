@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { useTaskContext } from '../../context/TaskContext';
+import React from 'react';
+import { useTaskContext } from '../context/TaskContext';
 import './TaskDetails.css';
 
 interface TaskDetailsProps {
@@ -66,7 +66,7 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({ taskId, onBack }) => {
               <section className="details-section">
                 <h2>Tags</h2>
                 <div className="tags-list">
-                  {task.tags.map(tag => (
+                  {task.tags.map((tag: string) => (
                     <span key={tag} className="tag">
                       {tag}
                     </span>
