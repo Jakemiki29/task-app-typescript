@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useTaskContext } from '../context/TaskContext';
-import { CreateTaskInput, ValidationError } from '../types';
+import { CreateTaskInput } from '../types';
 import './TaskForm.css';
 
 interface TaskFormProps {
   taskId?: string;
-  onSubmit: () => void;
+  onSubmit: (isNewTask: boolean) => void;
   onCancel: () => void;
 }
 
@@ -91,11 +91,11 @@ export const TaskForm: React.FC<TaskFormProps> = ({ taskId, onSubmit, onCancel }
 
       if (taskId && existingTask) {
         await updateTask(taskId, input);
+        onSubmit(false);
       } else {
         await addTask(input);
+        onSubmit(true);
       }
-
-      onSubmit();
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to save task';
       setSubmitError(errorMessage);

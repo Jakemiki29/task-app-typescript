@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTaskContext } from '../context/TaskContext';
 import { TaskStatus, TaskPriority, Task } from '../types';
 import './TaskDashboard.css';
@@ -9,9 +10,24 @@ interface TaskFiltersUI {
   searchTerm?: string;
 }
 
+interface DashboardLocationState {
+  successMessage?: string;
+}
+
 export const TaskDashboard: React.FC = () => {
   const { tasks, filteredTasks, isLoading, error, setFilter, deleteTask } = useTaskContext();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [localFilters, setLocalFilters] = useState<TaskFiltersUI>({});
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const state = location.state as DashboardLocationState | null;
+    if (state?.successMessage) {
+      setSuccessMessage(state.successMessage);
+      navigate(location.pathname, { replace: true });
+    }
+  }, [location.pathname, location.state, navigate]);
 
   const handleFilterChange = (newFilters: TaskFiltersUI) => {
     setLocalFilters(newFilters);
@@ -35,11 +51,12 @@ export const TaskDashboard: React.FC = () => {
     <div className="task-dashboard">
       <header className="dashboard-header">
         <h1>Task Dashboard</h1>
-        <a href="/create" className="btn-primary">
+        <Link to="/create" className="btn-primary">
           Create New Task
-        </a>
+        </Link>
       </header>
 
+      {successMessage && <div className="success-banner">{successMessage}</div>}
       {error && <div className="error-banner">{error}</div>}
 
       <div className="filters-section">
@@ -141,12 +158,12 @@ export const TaskDashboard: React.FC = () => {
               )}
 
               <div className="task-actions">
-                <a href={`/task/${task.id}`} className="btn-secondary">
+                <Link to={`/task/${task.id}`} className="btn-secondary">
                   View Details
-                </a>
-                <a href={`/edit/${task.id}`} className="btn-secondary">
+                </Link>
+                <Link to={`/edit/${task.id}`} className="btn-secondary">
                   Edit
-                </a>
+                </Link>
                 <button
                   className="btn-danger"
                   onClick={() => handleDeleteTask(task.id)}

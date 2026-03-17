@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTaskContext } from '../context/TaskContext';
 import './TaskDetails.css';
 
@@ -123,9 +124,9 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({ taskId, onBack }) => {
 
             <section className="details-section">
               <div className="action-buttons">
-                <a href={`/edit/${taskId}`} className="btn-primary">
+                <Link to={`/edit/${taskId}`} className="btn-primary">
                   Edit Task
-                </a>
+                </Link>
                 <button className="btn-danger" disabled={isLoading}>
                   Delete Task
                 </button>
